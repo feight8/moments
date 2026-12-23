@@ -11,7 +11,7 @@ export default function HomePage() {
   const dateLabel = formatPuzzleDate(todayDate());
 
   return (
-    <main className="min-h-screen bg-parchment flex flex-col items-center justify-center px-4">
+    <main className="min-h-screen bg-parchment flex flex-col items-center px-4 py-8">
       <div className="mx-auto max-w-md w-full space-y-8">
         <NavHeader />
 

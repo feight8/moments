@@ -31,6 +31,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/terms" className="hover:text-ink-muted transition-colors">Terms of Service</Link>
               <span aria-hidden="true">·</span>
               <Link href="/dmca" className="hover:text-ink-muted transition-colors">DMCA / Copyright</Link>
+              <span aria-hidden="true">·</span>
+              <a href="https://www.instagram.com/circa_game/" target="_blank" rel="noopener noreferrer" className="hover:text-ink-muted transition-colors">Instagram</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://www.tiktok.com/@circa_game" target="_blank" rel="noopener noreferrer" className="hover:text-ink-muted transition-colors">TikTok</a>
             </div>
           </footer>
         </SettingsProvider>
