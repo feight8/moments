@@ -177,6 +177,14 @@ Accessible at `/play?category=sports` etc. Admin-only by default; set `CATEGORIE
 ### Auth callback
 `/auth/callback` handles both PKCE code exchange (`?code=`) and token-hash verification (`?token_hash=&type=`). Password reset emails are configured in the Supabase email template to link to `https://circagame.com/auth/callback?token_hash={{ .TokenHash }}&type=recovery`.
 
+### Holiday themes
+On a major holiday the main daily puzzle is themed and the Circa logo is swapped for a holiday version, on the holiday's date only.
+1. The owner provides the logo as `public/logos/<holiday>.png`: a transparent PNG on the same 320×320 canvas as `public/circalogo_transparent.png`. Holiday logos are not auto-inverted in dark mode, so also make `<holiday>-dark.png`: recolor the dark-brown lettering (dark, low-saturation pixels) to white, keep the accent colors and alpha, and check it on the teal background.
+2. Add an entry keyed by the full date (`YYYY-MM-DD`, US Central) to `HOLIDAYS` in `lib/holidays.ts`. `CircaLogo` picks it up, and falls back to the default logo if the image fails to load.
+3. Write 5 new themed events in the house style: a clue-only `description` (no names or dates), plus `additional_context` with the names, place and year, and a `kebab-case-year` slug. First check `events` for existing slugs, and check whether a similar event has already been used in any `daily_puzzles` row.
+4. Insert the events and point that date's main puzzle at them (`update daily_puzzles set event_ids = ... where date = '<date>' and category is null`). This is content, so do it directly in the database, not as a migration. The replaced events stay unused in `events`.
+5. Deploy the logo change before midnight US Central on the eve of the holiday.
+
 ## Coding Standards
 
 - Prefer server components; use `'use client'` only for interactive UI
