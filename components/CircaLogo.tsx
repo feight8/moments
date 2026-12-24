@@ -11,12 +11,19 @@ interface CircaLogoProps {
 
 const DEFAULT_LOGO = "/circalogo_transparent.png";
 
+/**
+ * Testing only: set NEXT_PUBLIC_HOLIDAY_PREVIEW_DATE=YYYY-MM-DD (in .env.local,
+ * or Vercel's Preview environment) to show that date's holiday logo early.
+ * Never set it in Production.
+ */
+const logoDate = () => process.env.NEXT_PUBLIC_HOLIDAY_PREVIEW_DATE || todayDate();
+
 export default function CircaLogo({ className = "" }: CircaLogoProps) {
-  const [holiday, setHoliday] = useState<Holiday | null>(() => holidayFor(todayDate()));
+  const [holiday, setHoliday] = useState<Holiday | null>(() => holidayFor(logoDate()));
 
   // Re-check on mount: statically rendered pages carry the build-time date.
   useEffect(() => {
-    setHoliday(holidayFor(todayDate()));
+    setHoliday(holidayFor(logoDate()));
   }, []);
 
   // Fall back to the default logo if a holiday image is missing or fails to load.
