@@ -83,3 +83,8 @@
 [data-theme="dark"] .circa-logo {
   filter: brightness(0) invert(1);
 }
+
+/* Holiday logos with a separate dark-mode version (see lib/holidays.ts) */
+.logo-dark { display: none; }
+[data-theme="dark"] .logo-light { display: none; }
+[data-theme="dark"] .logo-dark { display: inline-block; }
